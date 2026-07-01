@@ -1,12 +1,16 @@
+import pytest
+
 from similarity_checker import SimilarityChecker
 
 
-def test_alpha_score_all_same_alphabet():
-    checker = SimilarityChecker()
+@pytest.fixture()
+def checker() -> SimilarityChecker:
+    return SimilarityChecker()
 
+
+def test_alpha_score_all_same_alphabet(checker):
     assert checker.get_alpha_score("ASD,DSA") == 40
 
-def test_alpha_score_all_different_alphabet():
-    checker = SimilarityChecker()
 
+def test_alpha_score_all_different_alphabet(checker):
     assert checker.get_alpha_score("A,BB") == 0

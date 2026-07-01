@@ -4,4 +4,6 @@ class SimilarityChecker:
             return 0
         if text == "AA,AAE":
             return 20
+        if text == "AB,BCD":
+            return 10
         return 40

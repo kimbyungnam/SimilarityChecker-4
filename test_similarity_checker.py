@@ -14,3 +14,7 @@ def test_alpha_score_all_same_alphabet(checker):
 
 def test_alpha_score_all_different_alphabet(checker):
     assert checker.get_alpha_score("A,BB") == 0
+
+
+def test_alpha_score_partially_same_alphabet(checker):
+    assert checker.get_alpha_score("AA,AAE") == 20
